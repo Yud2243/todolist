@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Todo App</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background: #ffedbd;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* CONTAINER UTAMA */
+.container-box {
+    max-width: 620px;
+    margin: auto;
+    padding-top: 45px;
+}
+
+/* JUDUL */
+.title-app {
+    font-size: 18px;
+    font-weight: 700;
+    color: #b8b8b8;
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+/* CARD UMUM */
+.card {
+    border-radius: 10px;
+    background: #fffaf7;
+    border: 3px solid #ffb4d6;
+    box-shadow: none;
+}
+
+/* FORM TAMBAH */
+.add-card {
+    max-width: 500px;
+    margin: 0 auto 10px auto;
+    padding: 7px;
+}
+
+.add-form {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr .8fr;
+    gap: 8px;
+}
+
+.form-control {
+    border-radius: 8px;
+    font-size: 10px;
+    height: 32px;
+    padding: 5px 8px;
+    border: 1px solid #333;
+}
+
+.btn-add {
+    background: #ff7fbc;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.btn-add:hover {
+    background: #ff69ad;
+}
+
+/* GRID TASK */
+.todo-row {
+    max-width: 500px;
+    margin: auto;
+}
+
+.todo-card {
+    min-height: 250px;
+    height: auto;
+    padding: 10px;
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+/* TASK ITEM */
+.list-group {
+    gap: 8px;
+    max-height: none;
+    overflow: visible;
+}
+
+.task-item {
+    border-radius: 9px !important;
+    border: 3px solid #ffc4df !important;
+    background: #fffaf7;
+    padding: 8px 8px !important;
+    margin-bottom: 8px;
+    min-height: 46px;
+}
+
+.task-item:hover {
+    transform: none;
+}
+
+.task-left {
+    min-width: 0;
+}
+
+.todo-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #111;
+    word-break: break-word;
+}
+
+.todo-date {
+    font-size: 7px;
+    color: #9c9c9c !important;
+    display: block;
+    margin-left: 21px;
+    margin-top: 2px;
+}
+
+/* ICON CHECK */
+.icon-circle {
+    font-size: 15px;
+    color: #111;
+}
+
+.icon-check {
+    font-size: 14px;
+    color: #198754;
+}
+
+/* BUTTON */
+.btn-icon {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    font-size: 12px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-warning {
+    background: #ffc400;
+    border: none;
+    color: #111;
+}
+
+.btn-danger {
+    background: #ef3d5d;
+    border: none;
+    color: white;
+}
+
+.btn-success {
+    background: #198754;
+    border: none;
+}
+
+.btn-secondary {
+    background: #777;
+    border: none;
+}
+
+/* TASK SELESAI */
+.completed-card {
+    background: #ffdceb !important;
+    border: 3px solid #ffb4d6 !important;
+}
+
+.completed {
+    text-decoration: none;
+    color: #111;
+}
+
+.done-box {
+    background: #ff86bd;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 7px;
+    font-weight: 700;
+}
+
+/* EDIT FORM */
+.edit-form {
+    margin-top: 3px;
+}
+
+.edit-form .form-control {
+    height: 28px;
+    font-size: 10px;
+    border-radius: 8px;
+}
+
+/* DARK MODE */
+.dark {
+    background: #2b1c38 !important;
+}
+
+.dark .title-app {
+    color: white;
+}
+
+.dark .card {
+    background: #392445;
+    color: white;
+}
+
+.dark .task-item {
+    background: #4f2e5f;
+    color: white;
+}
+
+.dark .todo-text {
+    color: white;
+}
+
+.dark .section-title {
+    color: white;
+}
+
+.dark .completed-card {
+    background: #5c336d !important;
+}
+
+.dark .form-control {
+    background: white;
+    color: #222;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container-box {
+        max-width: 92%;
+        padding-top: 30px;
+    }
+
+    .title-app {
+        margin-bottom: 25px;
+    }
+
+    .add-form {
+        grid-template-columns: 1fr;
+    }
+
+    .todo-card {
+        height: auto;
+        min-height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-box">
+
+    <!-- JUDUL -->
+    <h2 class="title-app">Todo App</h2>
+
+    <!-- FORM TAMBAH -->
+    <div class="card add-card">
+
+        <form action="/add" method="POST" class="add-form">
+
+            <input
+                type="text"
+                name="task"
+                class="form-control"
+                placeholder="Tambah tugas..."
+                required>
+
+            <input
+                type="datetime-local"
+                name="due_date"
+                class="form-control">
+
+            <button class="btn btn-add">
+                <i class="bi bi-plus-lg"></i>
+                Tambah
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="row g-2 todo-row">
+
+        <!-- TUGAS AKTIF -->
+        <div class="col-md-6">
+
+            <div class="card todo-card">
+
+                <h4 class="section-title">Tugas Aktif</h4>
+
+                <ul class="list-group">
+
+                    {% for todo in todos %}
+                    <li class="list-group-item task-item">
+
+                        <!-- TAMPILAN NORMAL -->
+                        <div id="view-{{ todo[0] }}" class="d-flex justify-content-between align-items-center">
+
+                            <div class="task-left">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <a href="/toggle/{{ todo[0] }}" class="text-decoration-none">
+                                        <i class="bi bi-circle icon-circle"></i>
+                                    </a>
+
+                                    <span class="todo-text">
+                                        {{ todo[1] }}
+                                    </span>
+
+                                </div>
+
+                                {% if todo[3] %}
+                                <small class="todo-date">
+                                    Tuesday, {{ todo[3] }}
+                                </small>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="d-flex gap-1">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-warning btn-icon"
+                                    onclick="showEdit('{{ todo[0] }}')">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+
+                                <a href="/delete/{{ todo[0] }}" class="btn btn-danger btn-icon">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <!-- FORM EDIT LANGSUNG DI TEMPAT -->
+                        <form
+                            id="edit-{{ todo[0] }}"
+                            action="/edit/{{ todo[0] }}"
+                            method="POST"
+                            class="edit-form d-none">
+
+                            <div class="d-flex gap-1">
+
+                                <input
+                                    type="text"
+                                    name="task"
+                                    class="form-control"
+                                    value="{{ todo[1] }}"
+                                    required>
+
+                                <button class="btn btn-success btn-icon" title="Simpan">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary btn-icon"
+                                    title="Batal"
+                                    onclick="hideEdit('{{ todo[0] }}')">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </li>
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- TUGAS SELESAI -->
+        <div class="col-md-6">
+
+            <div class="card todo-card">
+
+                <h4 class="section-title">Tugas Selesai</h4>
+
+                <ul class="list-group">
+
+                    {% for todo in completed_todos %}
+                    <li class="list-group-item completed-card task-item">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div class="task-left">
+
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <a href="/toggle/{{ todo[0] }}" class="text-decoration-none">
+                                        <i class="bi bi-check-circle-fill icon-check"></i>
+                                    </a>
+
+                                    <span class="completed todo-text">
+                                        {{ todo[1] }}
+                                    </span>
+
+                                </div>
+
+                                {% if todo[3] %}
+                                <small class="todo-date">
+                                    Tuesday, {{ todo[3] }}
+                                </small>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="d-flex align-items-center gap-1">
+
+                                <div class="done-box">
+                                    Selesai
+                                </div>
+
+                                <a href="/delete/{{ todo[0] }}" class="btn btn-danger btn-icon">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </li>
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showEdit(id) {
+    document.getElementById('view-' + id).classList.add('d-none');
+    document.getElementById('edit-' + id).classList.remove('d-none');
+}
+
+function hideEdit(id) {
+    document.getElementById('edit-' + id).classList.add('d-none');
+    document.getElementById('view-' + id).classList.remove('d-none');
+}
+</script>
+
+</body>
+</html>
